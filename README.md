@@ -33,6 +33,12 @@ rationale and example for each rule — not a strict spec.
   naming, deprecation flow and release notes.
 - **[Commands / CLI](docs/commands.md)** — naming, console I/O, exit codes, options
   and idempotency.
+- **[Plugin class & bootstrap](docs/plugin-class-and-bootstrap.md)** — the
+  `{Name}Plugin` entry point, lifecycle-hook flags, routes/services/bootstrap.
+- **[Plugin structure](docs/plugin-structure.md)** — the canonical `src/`, `templates/`,
+  `config/`, `resources/` and `tests/` layout.
+- **[Extensibility](docs/extensibility.md)** — interface + factory + config-key swap
+  for pluggable engines, stores and converters.
 
 For plugins refer to [FriendsOfCake/awesome-cakephp](https://github.com/FriendsOfCake/awesome-cakephp/blob/master/CONTRIBUTING.md#tips-for-creating-cakephp-plugins).
 

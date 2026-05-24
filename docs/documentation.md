@@ -37,6 +37,13 @@ it adds value, link a live demo in the
 Why: a searchable, navigable docs site scales past what a README can carry, and a
 running demo answers "what does this actually do" faster than prose.
 
+The site lives under `docs/` with its own `package.json` (the `docs:dev` / `docs:build`
+scripts) and is published to GitHub Pages by a `deploy-docs` workflow that triggers on
+changes under `docs/**`.
+
+Why: auto-deploy keeps the published docs in lockstep with the repo, so they never lag
+the code.
+
 ## Community files
 
 Ship `LICENSE` (MIT), `SECURITY.md` and `CONTRIBUTING.md` in every repo.

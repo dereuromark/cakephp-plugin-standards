@@ -49,6 +49,31 @@ Expose the same script names in every `composer.json`:
 Why: contributors and CI invoke the same commands regardless of which plugin they are
 in; `stan-setup` lets PHPStan be installed on demand without bloating dev deps.
 
+## Test against the dependency floor
+
+Verify the plugin works at the *minimum* declared dependency versions, not just the
+latest. Add a `lowest`/`lowest-setup` script pair (using
+[dereuromark/composer-prefer-lowest](https://github.com/dereuromark/composer-prefer-lowest))
+and run it as its own CI job:
+
+```json
+{
+  "scripts": {
+    "lowest": "validate-prefer-lowest",
+    "lowest-setup": "composer update --prefer-lowest --prefer-stable --prefer-dist --no-interaction && cp composer.json composer.backup && composer require --dev dereuromark/composer-prefer-lowest && mv composer.backup composer.json"
+  }
+}
+```
+
+Why: a `^5.1` constraint promises the plugin runs on 5.1, but only a prefer-lowest run
+proves it — otherwise you silently rely on something added in a later release.
+
+Run the suite across the supported databases (SQLite, MySQL, Postgres) in the matrix
+and upload coverage from one leg.
+
+Why: ORM and SQL behavior differs per driver, so a green SQLite-only run hides
+Postgres- and MySQL-specific breakage.
+
 ## Repo hygiene files
 
 Ship the standard set in every repo:

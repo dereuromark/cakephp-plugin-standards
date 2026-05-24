@@ -40,6 +40,16 @@ Example:
 $this->Flash->success(__d('queue', 'The job has been added.'));
 ```
 
+## Translation files and updates
+
+Keep catalogs under `resources/locales/` and automate the `.pot` template with the
+`pot-setup` / `pot-check` / `pot-update` composer scripts backed by
+[cakephp-translate](https://github.com/dereuromark/cakephp-translate). Run `pot-check`
+in CI so a missing or stale template fails the build.
+
+Why: a generated, CI-checked template keeps translatable strings from drifting out of
+the catalog, and gives translators an always-current source.
+
 ## Generating the POT file
 
 Generate or refresh the plugin POT file with CakePHP's i18n extractor as part of the

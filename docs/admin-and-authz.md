@@ -11,6 +11,20 @@ Why: the prefix keeps the privileged surface in one place, gives apps a single m
 point to route and protect, and clearly separates "user" actions from "operator"
 actions.
 
+Register the prefix in the plugin's `routes()` method, and keep admin views under
+`templates/Admin/` with shared partials in `templates/element/`:
+
+```php
+public function routes(RouteBuilder $routes): void
+{
+    $routes->prefix('Admin', function (RouteBuilder $routes): void {
+        // admin routes
+    });
+
+    parent::routes($routes);
+}
+```
+
 ## Deny-by-default authorization
 
 Admin backends integrate with the app's authorization layer and fail closed. With
