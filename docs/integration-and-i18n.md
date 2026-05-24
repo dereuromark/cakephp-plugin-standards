@@ -63,3 +63,33 @@ bin/cake i18n extract --plugin Queue --overwrite
 
 Why: the extractor is the canonical source for the template file; updating it in the
 same change keeps the shipped POT file aligned with the actual strings in the plugin.
+
+## POT file location and naming
+
+Store the generated template under `resources/locales/` and name it after the
+translation domain.
+
+Why: a predictable path lets contributors, CI checks and translation tooling find the
+template without per-plugin special cases.
+
+Example: the `Queue` plugin ships `resources/locales/queue.pot`; `TinyAuthBackend`
+ships `resources/locales/tinyauth_backend.pot`.
+
+## Composer scripts for POT maintenance
+
+Translatable plugins expose composer scripts to refresh and verify the POT file, so
+maintainers do not need to remember the raw command or rely on manual checks.
+
+Why: the script name becomes the stable interface for contributors and CI, and a
+check script prevents stale translation templates from slipping into releases.
+
+Example:
+
+```json
+{
+  "scripts": {
+    "pot-update": "php vendor/dereuromark/cakephp-translate/scripts/pot-updater.php --update",
+    "pot-check": "php vendor/dereuromark/cakephp-translate/scripts/pot-updater.php --fail-on-diff"
+  }
+}
+```

@@ -6,10 +6,16 @@ tasks, behaviors, helpers).
 ## Version baselines
 
 Track a shared PHP and CakePHP floor across plugins, and the same set of maintenance
-branches. The current floor recommendation is PHP 8.1+ and CakePHP 5.2+, with
-`main` (or `master` in repos that have not been renamed) targeting the current
-major, `N.x` branches for maintained release lines, and a dedicated next-major
-branch only when upcoming breaking work needs to live separately before release.
+branches.
+Use one of two valid branch schemes, but keep it consistent within a repo:
+
+- `main` or `master` targets the current major, with `N.x` branches for maintained
+  release lines.
+- `x.y` branches track active release lines directly, as used by CakePHP core
+  plugins.
+
+Create a dedicated next-major branch only when upcoming breaking work needs to live
+separately before release.
 
 In other words: Try to stay as open as possible, while also secure.
 Those versions give enough room for everyone to upgrade in reasonable time.

@@ -49,6 +49,15 @@ Expose the same script names in every `composer.json`:
 Why: contributors and CI invoke the same commands regardless of which plugin they are
 in; `stan-setup` lets PHPStan be installed on demand without bloating dev deps.
 
+When a plugin has extra generated artifacts to maintain (for example POT files or
+compiled frontend assets), expose additional scripts for updating and checking those
+artifacts rather than hiding the workflow in ad-hoc shell commands.
+
+Why: generated files are easiest to keep correct when the update/check interface is
+part of the repo contract and can be called from CI.
+
+Example: `pot-update`, `pot-check`, `assets`.
+
 ## Test against the dependency floor
 
 Verify the plugin works at the *minimum* declared dependency versions, not just the
@@ -73,6 +82,16 @@ and upload coverage from one leg.
 
 Why: ORM and SQL behavior differs per driver, so a green SQLite-only run hides
 Postgres- and MySQL-specific breakage.
+
+## Generated artifacts
+
+If a plugin ships generated artifacts that consumers need at runtime (compiled CSS,
+bundled JS, generated translation templates), commit those artifacts to the repo and
+document the maintainer command that regenerates them.
+
+Why: plugin consumers should not need Node, build tooling or extraction tools just to
+install a package. Committing the generated output keeps installation lightweight
+while still giving maintainers a reproducible rebuild path.
 
 ## Repo hygiene files
 

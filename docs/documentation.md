@@ -46,7 +46,11 @@ the code.
 
 ## Community files
 
-Ship `LICENSE` (MIT), `SECURITY.md` and `CONTRIBUTING.md` in every repo.
+Ship `LICENSE` (MIT), `SECURITY.md` and `CONTRIBUTING.md` in every repo. Place the
+GitHub-discovered community files either at the repo root or under `.github/`, and
+use one placement consistently across the ecosystem. The preferred placement is
+`.github/CONTRIBUTING.md` and `.github/SECURITY.md` so the repo root stays focused on
+code and user-facing docs.
 
 Why: these set expectations for licensing, vulnerability reporting and contribution
 flow, and GitHub surfaces them in its standard places.
@@ -66,4 +70,4 @@ Example layout:
 | Plugin | Branch | CakePHP core | PHP min |
 |--------|--------|--------------|---------|
 | 2.x    | 2.x    | 4.0+         | 7.4     |
-| 3.x    | main   | 5.2+         | 8.1     |
+| 3.x    | main/master | 5.2+   | 8.1     |

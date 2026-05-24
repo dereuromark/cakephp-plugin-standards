@@ -53,3 +53,13 @@ it rather than duplicating or erroring.
 
 Why: cron and deploy pipelines re-run commands; an idempotent command makes retries
 and partial-failure recovery harmless.
+
+## Setup commands for maintainers
+
+If a plugin needs a repeatable maintainer task beyond normal runtime use (asset
+rebuilds, code generation, POT refreshes), expose it as a named command or composer
+script and document when it must be run.
+
+Why: maintainer workflows rot quickly when they live only in a README paragraph or a
+comment in a build file. A named entry point keeps those tasks discoverable and
+automatable.

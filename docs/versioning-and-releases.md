@@ -13,33 +13,43 @@ updates without reading every diff.
 
 ## Branch naming
 
-`main` is the development branch for the current major (`master` is acceptable in
-repos that have not been renamed yet). Maintained release lines live on `N.x`
-branches. Create a dedicated next-major branch only when upcoming breaking work
-needs to live separately before release; name it after the target line (`6.x`) or
-follow the repo's established `*.next` convention, but use one scheme consistently
-within that repo.
+Use one of two valid branch schemes, but keep it consistent within a repo:
+
+- `main` or `master` is the development branch for the current major, with `N.x`
+  branches for maintained release lines.
+- `x.y` branches track active release lines directly, as used by CakePHP core
+  plugins.
+
+Create a dedicated next-major branch only when upcoming breaking work needs to live
+separately before release; name it after the target line (`6.x`) or follow the
+repo's established `*.next` convention, but use one scheme consistently within that
+repo.
 
 Why: a predictable branch scheme tells contributors and CI which line a change targets,
 and lets fixes be backported cleanly.
 
 ## Composer branch alias
 
-Alias the development branch to its version in `composer.json` so dependents can track
-it:
+If the repo uses `main` / `master`, alias the development branch to its version in
+`composer.json` so dependents can track it as a comparable dev line:
 
 ```json
 {
   "extra": {
     "branch-alias": {
-      "dev-main": "3.x-dev"
+      "dev-main": "5.x-dev"
     }
   }
 }
 ```
 
-Why: without the alias, `dev-main` (or `dev-master` in older repos) does not satisfy
-a `^3.0` constraint, so testing against the upcoming release is awkward.
+If the repo uses an `x.y` branch scheme, that branch already resolves to
+`5.x-dev`-style versions and usually does not need an explicit alias.
+
+Why: without the alias, `dev-main` / `dev-master` does not satisfy a normal semver
+constraint, so testing against the upcoming release is awkward. Numeric `x.y` /
+`N.x` branches already map cleanly to their `x.y-dev` / `N.x-dev` development
+version and only need an alias if you want a more specific comparable dev line.
 
 ## Deprecations
 

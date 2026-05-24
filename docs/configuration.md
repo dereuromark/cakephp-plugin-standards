@@ -53,3 +53,28 @@ Example:
 ```php
 $runtime = (int)Configure::read('Queue.workerMaxRuntime', 120);
 ```
+
+## Bootstrap side effects stay additive
+
+If a plugin ships `config/bootstrap.php`, keep the side effects additive and narrowly
+scoped: merge defaults with existing app config, register plugin-owned types or
+loggers only when they are missing, and avoid overwriting host application settings.
+
+Why: plugin bootstrap code runs inside the host app. It should make the plugin work
+out of the box without silently changing unrelated application behavior.
+
+Example:
+
+```php
+$config = Configure::read('Workflow', []);
+Configure::write('Workflow', array_replace_recursive($defaults, $config));
+```
+
+## Document bootstrap and route loading explicitly
+
+If a plugin needs `bootstrap` and/or `routes` enabled at `addPlugin()` time,
+document that exact call in the installation docs, including whether the flags are
+required, optional, or recommended.
+
+Why: plugin loading is one of the easiest places for CakePHP setup to drift into
+"almost working". An explicit install snippet removes guesswork for consumers.
